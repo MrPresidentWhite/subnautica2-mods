@@ -225,7 +225,7 @@ try {
     }
     Say ''
     Say (L 'Fertig! Spiel normal ueber Steam starten.' 'Done! Start the game through Steam as usual.') 'Green'
-    Say (L 'Dauer-Harfe: F7 schaltet an/aus.' 'Permanent harp: F7 toggles on/off.') 'Green'
+    Say (L 'Dauer-Harfe: startet von selbst, sobald die Harfe im Spielstand gespielt wurde. F7 startet/stoppt.' 'Permanent harp: starts on its own once the harp was played in the save. F7 starts/stops.') 'Green'
     Say (L 'Wasserfilter: Metallfarm ohne Samen + Schrank mit Beschriftung "Wasser".' 'Water filter: Metal Farm without seed + locker labelled "Water".') 'Green'
 } catch {
     Say ''

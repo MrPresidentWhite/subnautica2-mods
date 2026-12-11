@@ -8,12 +8,12 @@ A collection of Lua mods for **Subnautica 2** (Early Access). All mods come in o
 
 > [!WARNING]
 > **Story spoiler (PermanentHarp):** this README names the Leviathan Harp and the Collector Leviathan from the story.
-> The mod also starts the harp even if you have not reached it in the story yet, which can skip or give away story moments.
-> Best used after you have unlocked the harp yourself. It only affects the Collector Leviathan, no other leviathans.
+> The mod itself does not spoil the story: in a new save it waits until you have played the harp yourself. Pressing **F7** starts it earlier, if you want that.
+> It only affects the Collector Leviathan, no other leviathans.
 
 | Mod | What it does |
 |---|---|
-| **[PermanentHarp](#permanent-harp)** | Keeps the Leviathan Harp playing all the time. The **Collector Leviathan** stays at the harp instead of hunting players. |
+| **[PermanentHarp](#permanent-harp)** | Keeps the Leviathan Harp playing all the time. The **Collector Leviathan** stays at the harp instead of hunting players. Starts once you have played the harp in the story, or with F7. |
 | **[WaterFilter](#water-filter)** | An **empty Metal Farm** with power puts **1 water per minute** into a locker labelled **"Water"** (or "Wasser"). |
 
 > Fan-made mod. Not affiliated with or endorsed by Unknown Worlds or KRAFTON.
@@ -69,9 +69,11 @@ If Windows shows *"Windows protected your PC"*, click **More info** and then **R
 
 ## Permanent Harp
 
-- Nothing to do: the harp starts automatically when a world is loaded and keeps playing.
+- **No spoilers:** the permanent harp only starts on its own once the harp has been played **in this save**, through the story. In a new save it waits.
+- After that there is nothing to do: it starts automatically when the world is loaded and keeps playing.
+- **F7** starts or stops the permanent harp at any time (host only), also in a save where the harp was not played yet. The F7 choice applies until you load another world.
 - You do **not** need to swim to the harp. Its position is built in.
-- **F7** turns the permanent harp off and on again (host only).
+- `AUTO_START = false` (see [Settings](#settings)) turns off the automatic start: then only F7 starts it.
 - When the harp starts, the game's normal harp dialogue may play. That is expected.
 
 ## Water Filter
@@ -131,7 +133,8 @@ Open the file with a text editor (for example Notepad) and change the values at 
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `TOGGLE_KEY` | Key to turn the harp on and off | `Key.F7` |
+| `TOGGLE_KEY` | Key to start and stop the harp | `Key.F7` |
+| `AUTO_START` | Start on its own once the harp was played in this save (`false` = only F7) | `true` |
 | `PLAY_TIME` | Seconds per harp activation (re-armed automatically) | `3600` |
 | `OVERRIDE_LOCATION` | Lure the Collector to another place instead of the harp | `nil` |
 
@@ -154,7 +157,7 @@ Open the file with a text editor (for example Notepad) and change the values at 
 **Permanent Harp**
 
 - The harp only affects the **Collector Leviathan**. Other leviathans and creatures are **not** affected.
-- The harp can be started even if you have not reached it in the story yet. This may skip or spoil story moments. Best used after you have unlocked the harp yourself.
+- "Played in this save" is detected through the harp position the game stores. If the game forgets it after reloading a save, the automatic start does not happen: then press **F7** once per session.
 - The harp position is built in (measured in build 326). If a game update moves the harp, the mod uses the position the game reports, as soon as it is known.
 - F7 only works on the host.
 
@@ -191,7 +194,9 @@ Search it for `[PermanentHarp]` or `[WaterFilter]` (Ctrl+F).
 | `Harp (re)activated …` / `harp active` | Harp is playing, all good. |
 | `waiting: harp component not found` | Normal in the menu and while loading. |
 | `waiting: not the host …` | The mod is only needed on the host. |
-| `disabled (F7)` | Press F7 to turn it back on. |
+| `waiting: harp not played in this save yet …` | No spoilers: harp not reached in the story yet. Press F7 to start anyway. |
+| `started (F7)` / `stopped (F7)` | Started or stopped with F7. |
+| `disabled (F7)` | Stopped with F7. Press F7 to start again. |
 
 **Water Filter**
 

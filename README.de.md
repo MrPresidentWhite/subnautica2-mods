@@ -8,12 +8,12 @@ Eine Sammlung von Lua-Mods für **Subnautica 2** (Early Access). Alle Mods komme
 
 > [!WARNING]
 > **Story-Spoiler (PermanentHarp):** Diese README nennt die Leviathan-Harfe und den Collector Leviathan aus der Story.
-> Der Mod startet die Harfe auch, wenn man sie in der Story noch nicht erreicht hat. Das kann Story-Momente überspringen oder vorwegnehmen.
-> Am besten erst nutzen, wenn man die Harfe selbst freigeschaltet hat. Er wirkt nur auf den Collector Leviathan, auf keine anderen Leviathane.
+> Der Mod selbst spoilert die Story nicht: In einem neuen Spielstand wartet er, bis man die Harfe selbst gespielt hat. Mit **F7** startet man ihn früher, falls man das will.
+> Er wirkt nur auf den Collector Leviathan, auf keine anderen Leviathane.
 
 | Mod | Was er macht |
 |---|---|
-| **[PermanentHarp](#dauer-harfe)** (Dauer-Harfe) | Hält die Leviathan-Harfe dauerhaft am Spielen. Der **Collector Leviathan** bleibt bei der Harfe, statt Spieler zu jagen. |
+| **[PermanentHarp](#dauer-harfe)** (Dauer-Harfe) | Hält die Leviathan-Harfe dauerhaft am Spielen. Der **Collector Leviathan** bleibt bei der Harfe, statt Spieler zu jagen. Startet, sobald man die Harfe in der Story gespielt hat, oder per F7. |
 | **[WaterFilter](#wasserfilter)** (Wasserfilter) | Eine **leere Metallfarm** mit Strom legt **jede Minute 1 Wasser** in einen Schrank, der mit **„Wasser“** (oder „Water“) beschriftet ist. |
 
 > Fan-Mod. Nicht verbunden mit Unknown Worlds oder KRAFTON und nicht von ihnen unterstützt.
@@ -69,9 +69,11 @@ Zeigt Windows *„Der Computer wurde durch Windows geschützt“*: auf **Weitere
 
 ## Dauer-Harfe
 
-- Es gibt nichts zu tun: Die Harfe startet automatisch, sobald eine Welt geladen ist, und spielt immer weiter.
+- **Keine Spoiler:** Die Dauer-Harfe startet nur dann von selbst, wenn die Harfe **in diesem Spielstand** schon gespielt wurde, also über die Story. In einem neuen Spielstand wartet sie.
+- Danach gibt es nichts zu tun: Sie startet automatisch, sobald die Welt geladen ist, und spielt immer weiter.
+- **F7** startet oder stoppt die Dauer-Harfe jederzeit (nur beim Host), auch in einem Spielstand, in dem die Harfe noch nicht gespielt wurde. Die F7-Wahl gilt, bis man eine andere Welt lädt.
 - Man muss **nicht** zur Harfe schwimmen. Die Position ist eingebaut.
-- **F7** schaltet die Dauer-Harfe aus und wieder an (nur beim Host).
+- `AUTO_START = false` (siehe [Einstellungen](#einstellungen)) schaltet den automatischen Start ab: Dann startet sie nur per F7.
 - Beim Start der Harfe kann der normale Harfen-Dialog aus dem Spiel kommen. Das ist gewollt.
 
 ## Wasserfilter
@@ -131,7 +133,8 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 
 | Wert | Bedeutung | Standard |
 |---|---|---|
-| `TOGGLE_KEY` | Taste zum An- und Ausschalten | `Key.F7` |
+| `TOGGLE_KEY` | Taste zum Starten und Stoppen der Harfe | `Key.F7` |
+| `AUTO_START` | Von selbst starten, sobald die Harfe in diesem Spielstand gespielt wurde (`false` = nur F7) | `true` |
 | `PLAY_TIME` | Sekunden pro Harfen-Aktivierung (wird automatisch erneuert) | `3600` |
 | `OVERRIDE_LOCATION` | Collector an einen anderen Ort locken statt zur Harfe | `nil` |
 
@@ -154,7 +157,7 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 **Dauer-Harfe**
 
 - Die Harfe wirkt nur auf den **Collector Leviathan**. Andere Leviathane und Kreaturen werden **nicht** beeinflusst.
-- Die Harfe startet auch, wenn man sie in der Story noch nicht erreicht hat. Das kann Story-Momente überspringen oder vorwegnehmen. Am besten erst nutzen, wenn man die Harfe selbst freigeschaltet hat.
+- „In diesem Spielstand gespielt“ erkennt der Mod an der Harfen-Position, die das Spiel speichert. Vergisst das Spiel sie nach dem Laden eines Spielstands, startet die Harfe nicht automatisch: Dann einmal pro Sitzung **F7** drücken.
 - Die Harfen-Position ist eingebaut (gemessen in Build 326). Verschiebt ein Update die Harfe, nutzt der Mod die Position, die das Spiel meldet, sobald sie bekannt ist.
 - F7 wirkt nur beim Host.
 
@@ -191,7 +194,9 @@ Darin nach `[PermanentHarp]` bzw. `[WaterFilter]` suchen (Strg+F).
 | `Harp (re)activated …` / `harp active` | Harfe läuft, alles gut. |
 | `waiting: harp component not found` | Normal im Menü und beim Laden. |
 | `waiting: not the host …` | Der Mod wird nur beim Host gebraucht. |
-| `disabled (F7)` | Mit F7 wieder einschalten. |
+| `waiting: harp not played in this save yet …` | Keine Spoiler: Harfe in der Story noch nicht erreicht. Mit F7 trotzdem starten. |
+| `started (F7)` / `stopped (F7)` | Mit F7 gestartet bzw. gestoppt. |
+| `disabled (F7)` | Mit F7 gestoppt. Mit F7 wieder starten. |
 
 **Wasserfilter**
 
