@@ -3,13 +3,19 @@
 # Optional: -Win64Dir <...\Subnautica2\Binaries\Win64> skips the search,
 #           -UE4SSZip <file.zip> installs UE4SS from a local zip instead of GitHub.
 #           -KeepSettings yes|no answers the "keep your changed settings?" question.
-param([switch]$Uninstall, [string]$Win64Dir, [string]$UE4SSZip, [ValidateSet('ask', 'yes', 'no')][string]$KeepSettings = 'ask')
+#           -Update downloads the latest release from GitHub and installs it (Update.bat).
+param([switch]$Uninstall, [switch]$Update, [string]$Win64Dir, [string]$UE4SSZip, [ValidateSet('ask', 'yes', 'no')][string]$KeepSettings = 'ask')
 
 $ErrorActionPreference = 'Stop'
 $SteamApp  = '1962700'
 $GameExe   = 'Subnautica2-Win64-Shipping'
 $Marker    = 'installed_by_PermanentHarp.txt'   # we brought UE4SS; lists the mods UE4SS came with
 $Root      = Split-Path -Parent $PSScriptRoot
+$Version   = "$(Get-Content (Join-Path $Root 'version.txt') -ErrorAction SilentlyContinue)".Trim()
+$VerFile   = 'Subnautica2-Mods.version'               # in ue4ss\, the installed version
+$LatestApi = 'https://api.github.com/repos/MrPresidentWhite/subnautica2-mods/releases/latest'
+$Headers   = @{ 'User-Agent' = 'Subnautica2-Mods-Installer' }
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 # Mods that ship with UE4SS itself; used if an old marker has no list.
 $UE4SSDefaultMods = 'BPML_GenericFunctions', 'BPModLoaderMod', 'CheatManagerEnablerMod', 'ConsoleCommandsMod',
                     'ConsoleEnablerMod', 'Keybinds', 'LineTraceMod', 'SplitScreenMod', 'shared'
@@ -77,19 +83,17 @@ function Find-Win64 {
 }
 
 function Get-UE4SSZip($dest) {
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $headers = @{ 'User-Agent' = 'Subnautica2-Mods-Installer' }
     $sources = @(
         @{ api = 'https://api.github.com/repos/UE4SS-RE/RE-UE4SS/releases/tags/experimental-latest'; pattern = '^UE4SS_v.*\.zip$' },
         @{ api = 'https://api.github.com/repos/Subnautica2Modding/Subnautica2-UE4SS/releases/latest'; pattern = '^UE4SS.*\.zip$' }
     )
     foreach ($s in $sources) {
         try {
-            $rel   = Invoke-RestMethod $s.api -Headers $headers
+            $rel   = Invoke-RestMethod $s.api -Headers $Headers
             $asset = $rel.assets | Where-Object { $_.name -match $s.pattern } | Select-Object -First 1
             if ($asset) {
                 Say ((L "Lade" "Downloading") + " $($asset.name) ...")
-                Invoke-WebRequest $asset.browser_download_url -OutFile $dest -Headers $headers -UseBasicParsing
+                Invoke-WebRequest $asset.browser_download_url -OutFile $dest -Headers $Headers -UseBasicParsing
                 return
             }
         } catch { Say ((L "  Quelle nicht erreichbar:" "  Source not reachable:") + " $($s.api)") 'DarkYellow' }
@@ -107,6 +111,31 @@ try {
     $ourMods = Get-ChildItem (Join-Path $Root 'mod') -Directory | ForEach-Object Name
     Say ((L "Spiel gefunden:" "Game found:") + " $win64")
 
+    if ($Update) {
+        $have = "$(Get-Content (Join-Path $ue4ss $VerFile) -ErrorAction SilentlyContinue)".Trim()
+        if (-not $have) { $have = '0.0.0' }   # installed before the updater existed
+        $rel = try { Invoke-RestMethod $LatestApi -Headers $Headers } catch {
+            throw (L 'GitHub nicht erreichbar, Update nicht moeglich.' 'GitHub not reachable, cannot update.')
+        }
+        $latest = $rel.tag_name.TrimStart('v')
+        Say ((L 'Installiert:' 'Installed:') + " $have, " + (L 'neueste Version:' 'latest version:') + " $latest")
+        if ([version]$latest -le [version]$have) { Say (L 'Schon aktuell, nichts zu tun.' 'Already up to date, nothing to do.') 'Green'; return }
+        $asset = $rel.assets | Where-Object name -eq 'Subnautica2-Mods.zip' | Select-Object -First 1
+        if (-not $asset) { throw (L 'Release hat keine Subnautica2-Mods.zip.' 'Release has no Subnautica2-Mods.zip.') }
+        $zip = Join-Path $env:TEMP 'Subnautica2-Mods_update.zip'
+        $tmp = Join-Path $env:TEMP 'Subnautica2-Mods_update'
+        Say ((L 'Lade' 'Downloading') + " v$latest ...")
+        Invoke-WebRequest $asset.browser_download_url -OutFile $zip -Headers $Headers -UseBasicParsing
+        if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+        Expand-Archive $zip -DestinationPath $tmp
+        Remove-Item $zip -Force
+        # The new version installs itself, with its own installer.
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $tmp 'installer\setup.ps1') -Win64Dir $win64 -KeepSettings $KeepSettings
+        $code = $LASTEXITCODE
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+        exit $code
+    }
+
     if ($Uninstall) {
         foreach ($m in $ourMods) {
             $modDir = Join-Path $mods $m
@@ -115,6 +144,7 @@ try {
                 (Get-Content $modsTxt) | Where-Object { $_ -notmatch "^\s*$m\s*:" } | Set-Content $modsTxt
             }
         }
+        Remove-Item (Join-Path $ue4ss $VerFile) -Force -ErrorAction SilentlyContinue
         $markerFile = Join-Path $ue4ss $Marker
         if (Test-Path $markerFile) {
             # Remove UE4SS only if nothing but its own mods is left in Mods.
@@ -223,6 +253,7 @@ try {
         }
         Say ("$m " + (L 'installiert.' 'installed.')) 'Green'
     }
+    if ($Version) { Set-Content (Join-Path $ue4ss $VerFile) $Version }
     Say ''
     Say (L 'Fertig! Spiel normal ueber Steam starten.' 'Done! Start the game through Steam as usual.') 'Green'
     Say (L 'Dauer-Harfe: startet von selbst, sobald die Harfe im Spielstand gespielt wurde. F7 startet/stoppt.' 'Permanent harp: starts on its own once the harp was played in the save. F7 starts/stops.') 'Green'

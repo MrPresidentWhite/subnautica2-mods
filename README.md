@@ -138,7 +138,7 @@ Open the file with a text editor (for example Notepad) and change the values at 
 | `PLAY_TIME` | Seconds per harp activation (re-armed automatically) | `3600` |
 | `OVERRIDE_LOCATION` | Lure the Collector to another place instead of the harp | `nil` |
 
-**Updating:** when you run `Install.bat` again (for example for a new version), it finds the settings you changed, lists them and asks **"Keep your values? [Y/n]"**. `Y` (or Enter) keeps your values, `n` resets everything to the defaults. New settings of a new version are added with their default value; settings that no longer exist are listed and dropped.
+**Updating:** close the game and double-click **`Update.bat`** (from version 1.4.0 on). It checks GitHub for a newer release, downloads it and installs it. Without internet, or for older versions, download the new zip and run `Install.bat`. Either way the installer finds the settings you changed, lists them and asks **"Keep your values? [Y/n]"**. `Y` (or Enter) keeps your values, `n` resets everything to the defaults. New settings of a new version are added with their default value; settings that no longer exist are listed and dropped.
 
 `<game>` is usually `C:\Program Files (x86)\Steam\steamapps\common\Subnautica2`, or the same path in another Steam library.
 

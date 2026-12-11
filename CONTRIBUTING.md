@@ -15,7 +15,8 @@ Use the [bug report form](../../issues/new/choose). Please include:
 
 ```
 package/                    everything that goes into the release zip
-  Install.bat, Uninstall.bat
+  Install.bat, Uninstall.bat, Update.bat
+  version.txt               release version; the installer writes it to ue4ss\Subnautica2-Mods.version
   installer/setup.ps1       installer and uninstaller (Windows PowerShell 5.1)
   mod/PermanentHarp/        Lua mod: permanent harp
   mod/WaterFilter/          Lua mod: water filter
@@ -97,7 +98,7 @@ Installer messages use `L 'German' 'English'` in `package/installer/setup.ps1`. 
 
 ## Releases
 
-1. Update the version in the release notes and both READMEs if needed.
+1. Set the new version in `package/version.txt` (Update.bat compares it with the release tag, so they must match).
 2. Run `tools\build.ps1`, which creates `dist\Subnautica2-Mods.zip`.
 3. Create a GitHub release with a `vX.Y.Z` tag and attach the zip.
 
