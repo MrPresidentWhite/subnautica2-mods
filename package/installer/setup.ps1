@@ -1,4 +1,4 @@
-﻿# Installer / uninstaller for the PermanentHarp + WaterFilter mods for Subnautica 2 (Steam).
+﻿# Installer / uninstaller for the Subnautica 2 Mods package (Steam). Installs every folder in mod\.
 # Works with Windows PowerShell 5.1. Run via Install.bat / Uninstall.bat.
 # Optional: -Win64Dir <...\Subnautica2\Binaries\Win64> skips the search,
 #           -UE4SSZip <file.zip> installs UE4SS from a local zip instead of GitHub.
@@ -49,7 +49,7 @@ function Find-Win64 {
 
 function Get-UE4SSZip($dest) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $headers = @{ 'User-Agent' = 'PermanentHarp-Installer' }
+    $headers = @{ 'User-Agent' = 'Subnautica2-Mods-Installer' }
     $sources = @(
         @{ api = 'https://api.github.com/repos/UE4SS-RE/RE-UE4SS/releases/tags/experimental-latest'; pattern = '^UE4SS_v.*\.zip$' },
         @{ api = 'https://api.github.com/repos/Subnautica2Modding/Subnautica2-UE4SS/releases/latest'; pattern = '^UE4SS.*\.zip$' }

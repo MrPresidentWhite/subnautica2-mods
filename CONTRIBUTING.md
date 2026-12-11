@@ -19,8 +19,9 @@ package/                    everything that goes into the release zip
   installer/setup.ps1       installer and uninstaller (Windows PowerShell 5.1)
   mod/PermanentHarp/        Lua mod: permanent harp
   mod/WaterFilter/          Lua mod: water filter
+                            (every folder in mod/ is installed as one mod)
 tools/
-  build.ps1                 builds dist/SN2-Harp-WaterFilter.zip
+  build.ps1                 builds dist/Subnautica2-Mods.zip
   test_installer.ps1        installer tests against fake game folders
   HarpDebug/, WaterDebug/   developer-only UE4SS mods (never shipped)
 ```
@@ -87,7 +88,7 @@ Installer messages use `L 'German' 'English'` in `package/installer/setup.ps1`. 
 ## Releases
 
 1. Update the version in the release notes and both READMEs if needed.
-2. Run `tools\build.ps1`, which creates `dist\SN2-Harp-WaterFilter.zip`.
+2. Run `tools\build.ps1`, which creates `dist\Subnautica2-Mods.zip`.
 3. Create a GitHub release with a `vX.Y.Z` tag and attach the zip.
 
 By contributing you agree that your contribution is licensed under the [MIT License](LICENSE).

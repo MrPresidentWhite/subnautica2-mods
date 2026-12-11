@@ -1,13 +1,15 @@
-# Subnautica 2 Mods: Permanent Harp + Water Filter
+# Subnautica 2 Mods
 
 **English** | [Deutsch](README.de.md)
 
-Two small Lua mods for **Subnautica 2** (Early Access), with a one-click installer for Windows.
+A collection of Lua mods for **Subnautica 2** (Early Access). All mods come in one package with a one-click installer for Windows.
+
+## Mods
 
 | Mod | What it does |
 |---|---|
-| **PermanentHarp** | Keeps the Leviathan Harp playing all the time. The **Collector Leviathan** stays at the harp instead of hunting players. |
-| **WaterFilter** | An **empty Metal Farm** with power puts **1 water per minute** into a locker labelled **"Water"** (or "Wasser"). |
+| **[PermanentHarp](#permanent-harp)** | Keeps the Leviathan Harp playing all the time. The **Collector Leviathan** stays at the harp instead of hunting players. |
+| **[WaterFilter](#water-filter)** | An **empty Metal Farm** with power puts **1 water per minute** into a locker labelled **"Water"** (or "Wasser"). |
 
 > Fan-made mod. Not affiliated with or endorsed by Unknown Worlds or KRAFTON.
 > Use at your own risk and back up your save (the installer does this for you).
@@ -44,7 +46,7 @@ Tested with game build 326 (version 0.2, December 2026).
 ## Installation
 
 1. Close Subnautica 2.
-2. Download `SN2-Harp-WaterFilter.zip` from the [latest release](../../releases/latest) and unzip it anywhere (for example on the desktop).
+2. Download `Subnautica2-Mods.zip` from the [latest release](../../releases/latest) and unzip it anywhere (for example on the desktop).
 3. Double-click **`Install.bat`**.
 4. Start the game through Steam as usual.
 
@@ -53,7 +55,7 @@ The installer:
 - finds the game in all Steam libraries. If it can't, it asks for the game folder.
 - **backs up your saves** to the desktop (folder `Subnautica2_Backup_<date>`).
 - downloads UE4SS from GitHub if it is not installed yet.
-- copies both mods into the game.
+- copies all mods into the game.
 - shows its messages in German on a German Windows, otherwise in English.
 
 **Existing mods are left alone.** If UE4SS is already installed, the installer uses it and does not change its settings. Other mods and their lines in `mods.txt` stay as they are. Missing UE4SS files are added, existing files are never overwritten.
@@ -206,7 +208,7 @@ Game updates can make UE4SS or the mods stop working for a while. If the game cr
 1. Close the game.
 2. Double-click **`Uninstall.bat`**.
 
-- Removes both mods and their lines in `mods.txt`.
+- Removes all mods of this package and their lines in `mods.txt`.
 - Removes UE4SS only if this installer installed it **and** no other mods still use it. Otherwise UE4SS stays and the uninstaller lists the mods that need it.
 - Other mods are never touched.
 
@@ -232,14 +234,14 @@ Saves are in `%LOCALAPPDATA%\Subnautica2\Saved\SaveGames`. `Install.bat` backs t
 If the installer does not work for you:
 
 1. Install [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS/releases) (experimental build): unzip it into `<game>\Subnautica2\Binaries\Win64`, so that `dwmapi.dll` and the `ue4ss` folder are next to `Subnautica2-Win64-Shipping.exe`.
-2. Copy the folders `mod\PermanentHarp` and `mod\WaterFilter` from the zip into `<game>\Subnautica2\Binaries\Win64\ue4ss\Mods`.
+2. Copy the mod folders from `mod\` in the zip (for example `mod\PermanentHarp` and `mod\WaterFilter`) into `<game>\Subnautica2\Binaries\Win64\ue4ss\Mods`.
 3. Add these lines to `ue4ss\Mods\mods.txt`:
    ```
    PermanentHarp : 1
    WaterFilter : 1
    ```
 
-You can install only one of the two mods: leave out the other folder and line.
+You can install only some of the mods: leave out their folders and lines.
 
 ## Contributing
 
