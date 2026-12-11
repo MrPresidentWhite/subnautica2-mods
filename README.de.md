@@ -1,0 +1,250 @@
+# Subnautica 2 Mods: Dauer-Harfe + Wasserfilter
+
+[English](README.md) | **Deutsch**
+
+Zwei kleine Lua-Mods für **Subnautica 2** (Early Access), mit Ein-Klick-Installer für Windows.
+
+| Mod | Was er macht |
+|---|---|
+| **PermanentHarp** (Dauer-Harfe) | Hält die Leviathan-Harfe dauerhaft am Spielen. Der **Collector Leviathan** bleibt bei der Harfe, statt Spieler zu jagen. |
+| **WaterFilter** (Wasserfilter) | Eine **leere Metallfarm** mit Strom legt **jede Minute 1 Wasser** in einen Schrank, der mit **„Wasser“** (oder „Water“) beschriftet ist. |
+
+> Fan-Mod. Nicht verbunden mit Unknown Worlds oder KRAFTON und nicht von ihnen unterstützt.
+> Benutzung auf eigene Gefahr. Spielstand sichern (das macht der Installer automatisch).
+
+---
+
+## Inhalt
+
+- [Voraussetzungen](#voraussetzungen)
+- [Installation](#installation)
+- [Dauer-Harfe](#dauer-harfe)
+- [Wasserfilter](#wasserfilter)
+- [Sprachen](#sprachen)
+- [Einstellungen](#einstellungen)
+- [Einschränkungen und bekannte Probleme](#einschränkungen-und-bekannte-probleme)
+- [Probleme lösen](#probleme-lösen)
+- [Nach einem Spiel-Update](#nach-einem-spiel-update)
+- [Deinstallation](#deinstallation)
+- [Spielstand sichern und zurückspielen](#spielstand-sichern-und-zurückspielen)
+- [Manuelle Installation](#manuelle-installation)
+- [Mitmachen](#mitmachen) · [Lizenz](#lizenz)
+
+---
+
+## Voraussetzungen
+
+- Windows 10 oder 11
+- Subnautica 2 über **Steam**, normaler Branch (nicht Experimental)
+- Internet während der Installation (für den Mod-Loader [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS))
+- **Mehrspieler:** Nur der **Host** installiert die Mods. Mitspieler brauchen nichts.
+
+Getestet mit Spiel-Build 326 (Version 0.2, Dezember 2026).
+
+## Installation
+
+1. Subnautica 2 beenden.
+2. `SN2-Harp-WaterFilter.zip` aus dem [neuesten Release](../../releases/latest) herunterladen und irgendwohin entpacken (z.B. auf den Desktop).
+3. **`Install.bat`** doppelklicken.
+4. Spiel ganz normal über Steam starten.
+
+Der Installer:
+
+- findet das Spiel in allen Steam-Bibliotheken. Findet er es nicht, fragt er nach dem Spielordner.
+- **sichert den Spielstand** auf den Desktop (Ordner `Subnautica2_Backup_<Datum>`).
+- lädt UE4SS von GitHub, falls es noch nicht installiert ist.
+- kopiert beide Mods ins Spiel.
+- zeigt seine Meldungen auf einem deutschen Windows auf Deutsch, sonst auf Englisch.
+
+**Bestehende Mods bleiben unangetastet.** Ist UE4SS schon installiert, nutzt der Installer es mit und ändert seine Einstellungen nicht. Andere Mods und ihre Zeilen in `mods.txt` bleiben, wie sie sind. Fehlende UE4SS-Dateien werden ergänzt, vorhandene Dateien werden nie überschrieben.
+
+Zeigt Windows *„Der Computer wurde durch Windows geschützt“*: auf **Weitere Informationen** und dann **Trotzdem ausführen** klicken. Die Skripte sind reiner Text: Man kann sie vorher in `installer\setup.ps1` lesen.
+
+## Dauer-Harfe
+
+- Es gibt nichts zu tun: Die Harfe startet automatisch, sobald eine Welt geladen ist, und spielt immer weiter.
+- Man muss **nicht** zur Harfe schwimmen. Die Position ist eingebaut.
+- **F7** schaltet die Dauer-Harfe aus und wieder an (nur beim Host).
+- Beim Start der Harfe kann der normale Harfen-Dialog aus dem Spiel kommen. Das ist gewollt.
+
+## Wasserfilter
+
+1. Eine Metallfarm bauen. Im Baumenü heißt sie jetzt **„Wasserfilter / Metallfarm“**. Die Metallfarm muss im Spiel freigeschaltet sein.
+2. **Keinen** Metall-Samen einlegen. Die Farm muss leer sein.
+3. Die Farm mit Strom versorgen, wie eine normale Metallfarm.
+4. Einen Schrank höchstens **50 m** von der Farm entfernt aufstellen.
+5. Den Schrank im Spiel so beschriften, dass **„Wasser“** oder **„Water“** im Namen steht, z.B. „Wasser“ oder „Trinkwasser“. Groß- und Kleinschreibung ist egal.
+
+Nach wenigen Sekunden wird die Farm zum Wasserfilter, und alle Spieler bekommen eine kurze Meldung. Ab dann kommt **jede Minute 1 Wasser** in den Schrank, bis **10 Wasser** drin sind. Nimmt man Wasser heraus, füllt der Filter wieder auf.
+
+**Wann wird eine Metallfarm zum Wasserfilter?** Nur wenn **beides** zutrifft:
+
+- Die Farm ist **leer** (kein Metall-Samen), **und**
+- ein Schrank mit „Wasser“ oder „Water“ in der Beschriftung steht höchstens 50 m entfernt.
+
+Alle anderen Metallfarmen bleiben normale Metallfarmen, auch laufende Farmen in alten Spielständen. Legt man einen Samen in einen Filter oder entfernt die Beschriftung, wird er wieder eine normale Metallfarm.
+
+**Status:** Die Farm öffnen. Der Titel des Stauraums zeigt den Status:
+
+| Titel | Bedeutung |
+|---|---|
+| `Wasserfilter: 3/10 Wasser, naechstes in 0:45` | Läuft. |
+| `Wasserfilter: kein Strom` | Strom anschließen. |
+| `Wasserfilter: Schrank voll (10 Wasser)` | Wasser entnehmen. |
+
+Mehrere Filter dürfen denselben Schrank füllen. Jeder Filter beliefert den nächsten beschrifteten Schrank.
+
+## Sprachen
+
+- **Im Spiel** (Texte des Wasserfilters): Deutsch oder Englisch, automatisch nach der Spielsprache. Jede andere Spielsprache nutzt Englisch. Mit `LANGUAGE` lässt sich eine Sprache erzwingen (siehe [Einstellungen](#einstellungen)).
+- **Schrank-Beschriftung:** „Wasser“ und „Water“ funktionieren in jeder Sprache.
+- **Installer:** Deutsch auf einem deutschen Windows, sonst Englisch.
+- **Log-Datei:** immer Englisch.
+
+Eine Sprache hinzufügen: siehe [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language).
+
+## Einstellungen
+
+Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Settings` die Werte ändern. Änderungen wirken nach einem Neustart des Spiels.
+
+**Wasserfilter:** `<Spiel>\Subnautica2\Binaries\Win64\ue4ss\Mods\WaterFilter\Scripts\main.lua`
+
+| Wert | Bedeutung | Standard |
+|---|---|---|
+| `INTERVAL` | Sekunden pro Wasser | `60` |
+| `MAX_WATER` | Höchstens so viel Wasser im Schrank | `10` |
+| `LABELS` | Wörter, die den Schrank markieren | `{ "wasser", "water" }` |
+| `LOCKER_RANGE` | Reichweite in cm | `5000` (50 m) |
+| `ANNOUNCE` | Meldung an alle Spieler bei Statuswechsel | `true` |
+| `LANGUAGE` | `"auto"`, `"de"` oder `"en"` | `"auto"` |
+
+**Dauer-Harfe:** `<Spiel>\Subnautica2\Binaries\Win64\ue4ss\Mods\PermanentHarp\Scripts\main.lua`
+
+| Wert | Bedeutung | Standard |
+|---|---|---|
+| `TOGGLE_KEY` | Taste zum An- und Ausschalten | `Key.F7` |
+| `PLAY_TIME` | Sekunden pro Harfen-Aktivierung (wird automatisch erneuert) | `3600` |
+| `OVERRIDE_LOCATION` | Collector an einen anderen Ort locken statt zur Harfe | `nil` |
+
+> Ein erneutes `Install.bat` überschreibt geänderte Werte.
+
+`<Spiel>` ist meist `C:\Program Files (x86)\Steam\steamapps\common\Subnautica2` oder der gleiche Pfad in einer anderen Steam-Bibliothek.
+
+## Einschränkungen und bekannte Probleme
+
+**Allgemein**
+
+- Subnautica 2 ist im **Early Access**. Jedes Spiel-Update kann UE4SS oder die Mods kaputt machen. Siehe [Nach einem Spiel-Update](#nach-einem-spiel-update).
+- Der Installer unterstützt nur **Steam unter Windows**. Andere Stores (z.B. Xbox / Game Pass) unterstützt der Installer nicht, sie sind ungetestet.
+- Funktioniert nicht auf dem **Experimental-Branch**.
+- Die Mods laufen nur beim **Host**. Hat der Host die Mods nicht, passiert bei Mitspielern nichts.
+- **Mehrspieler ist noch nicht getestet.** Alles wurde im Einzelspieler getestet. Bitte Ergebnisse melden.
+- Die Mods fügen keine neuen Gegenstände oder Gebäude hinzu. Der Spielstand lässt sich auch ohne Mods laden.
+- UE4SS wird aus den offiziellen [RE-UE4SS-Releases](https://github.com/UE4SS-RE/RE-UE4SS/releases) geladen (Experimental-Build, der Subnautica 2 unterstützt).
+
+**Dauer-Harfe**
+
+- Die Harfe wirkt nur auf den **Collector Leviathan**. Andere Leviathane und Kreaturen werden **nicht** beeinflusst.
+- Die Harfe startet auch, wenn man sie in der Story noch nicht erreicht hat. Das kann Story-Momente überspringen oder vorwegnehmen. Am besten erst nutzen, wenn man die Harfe selbst freigeschaltet hat.
+- Die Harfen-Position ist eingebaut (gemessen in Build 326). Verschiebt ein Update die Harfe, nutzt der Mod die Position, die das Spiel meldet, sobald sie bekannt ist.
+- F7 wirkt nur beim Host.
+
+**Wasserfilter**
+
+- Wasser entsteht aus dem Nichts. Es gibt keine Rezeptkosten, nur die Farm braucht Strom.
+- Ob eine leere Metallfarm wirklich Strom verbraucht, ist nicht geprüft. Der Filter prüft nur, ob die Farm Strom hat.
+- Es werden nur **geladene** Farmen und Schränke behandelt, also meist die in der Nähe eines Spielers. Eine Basis weit weg von allen produziert kein Wasser.
+- Der Status-Titel wird beim Host gesetzt. **Mitspieler sehen evtl. den normalen Stauraum-Titel.** Das Wasser selbst kommt bei allen an.
+- Statusmeldungen an alle Spieler erscheinen in der Spielsprache des **Hosts**.
+- Die Spielsprache wird einmal pro Spielstart erkannt. Nach einem Sprachwechsel das Spiel neu starten.
+- Der Name im Baumenü ändert sich erst einige Sekunden nach dem Laden einer Welt. Steht dort noch „Metallfarm“, das Baumenü schließen und wieder öffnen.
+- Nach der Deinstallation sind Filter wieder normale Metallfarmen. Das Wasser in den Schränken bleibt.
+
+## Probleme lösen
+
+Alle Meldungen der Mods stehen im Log:
+
+```
+<Spiel>\Subnautica2\Binaries\Win64\ue4ss\UE4SS.log
+```
+
+Darin nach `[PermanentHarp]` bzw. `[WaterFilter]` suchen (Strg+F).
+
+**Gar nichts passiert, keine Zeilen im Log**
+
+- UE4SS läuft nicht. Prüfen, ob es `UE4SS.log` gibt. Wenn nicht: `Install.bat` erneut ausführen.
+- Läuft das Spiel auf dem Experimental-Branch? Dort funktioniert UE4SS nicht.
+
+**Dauer-Harfe**
+
+| Log-Zeile | Bedeutung |
+|---|---|
+| `Harp (re)activated …` / `harp active` | Harfe läuft, alles gut. |
+| `waiting: harp component not found` | Normal im Menü und beim Laden. |
+| `waiting: not the host …` | Der Mod wird nur beim Host gebraucht. |
+| `disabled (F7)` | Mit F7 wieder einschalten. |
+
+**Wasserfilter**
+
+| Log-Zeile | Bedeutung |
+|---|---|
+| `language: de` / `language: en` | Sprache der Texte im Spiel. |
+| `seed=true, …` | Die Farm hat einen Samen und bleibt Metallfarm. |
+| `seed=false, labelled locker in range=false` | Kein beschrifteter Schrank in 50 m Nähe. Beschriftung prüfen. |
+| `Wasserfilter: …` / `Water filter: …` | Filter läuft (siehe Status oben). |
+| `Error: …` | Bitte ein [Issue öffnen](../../issues/new/choose) und das Log anhängen. |
+
+## Nach einem Spiel-Update
+
+Spiel-Updates können UE4SS oder die Mods vorübergehend unbrauchbar machen. Stürzt das Spiel ab oder passiert nichts mehr:
+
+1. `Uninstall.bat` ausführen.
+2. Später, wenn UE4SS aktualisiert wurde, `Install.bat` erneut ausführen.
+
+## Deinstallation
+
+1. Spiel beenden.
+2. **`Uninstall.bat`** doppelklicken.
+
+- Entfernt beide Mods und ihre Zeilen in `mods.txt`.
+- Entfernt UE4SS nur, wenn dieser Installer es installiert hat **und** keine anderen Mods es noch nutzen. Sonst bleibt UE4SS, und der Uninstaller nennt die Mods, die es brauchen.
+- Andere Mods werden nie angefasst.
+
+## Spielstand sichern und zurückspielen
+
+Spielstände liegen in `%LOCALAPPDATA%\Subnautica2\Saved\SaveGames`. `Install.bat` sichert sie bei jeder Installation auf den Desktop.
+
+**Von Hand sichern**
+
+1. Spiel beenden.
+2. **Windows + R** drücken, `%LOCALAPPDATA%\Subnautica2\Saved` eingeben, Enter.
+3. Den Ordner `SaveGames` kopieren, z.B. auf den Desktop.
+
+**Zurückspielen**
+
+1. Spiel beenden.
+2. In Steam: Rechtsklick auf Subnautica 2 → Eigenschaften → Allgemein → **Steam Cloud** ausschalten. Sonst überschreibt die Cloud eventuell das Backup.
+3. Den Ordner `SaveGames` in `%LOCALAPPDATA%\Subnautica2\Saved` durch das Backup ersetzen.
+4. Spiel starten, Spielstand prüfen, danach Steam Cloud wieder einschalten.
+
+## Manuelle Installation
+
+Falls der Installer nicht funktioniert:
+
+1. [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS/releases) (Experimental-Build) installieren: nach `<Spiel>\Subnautica2\Binaries\Win64` entpacken, sodass `dwmapi.dll` und der Ordner `ue4ss` neben `Subnautica2-Win64-Shipping.exe` liegen.
+2. Die Ordner `mod\PermanentHarp` und `mod\WaterFilter` aus der ZIP nach `<Spiel>\Subnautica2\Binaries\Win64\ue4ss\Mods` kopieren.
+3. In `ue4ss\Mods\mods.txt` diese Zeilen ergänzen:
+   ```
+   PermanentHarp : 1
+   WaterFilter : 1
+   ```
+
+Man kann auch nur einen der beiden Mods installieren: den anderen Ordner und die andere Zeile weglassen.
+
+## Mitmachen
+
+Fehlerberichte, Übersetzungen und Verbesserungen sind willkommen. Siehe [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch, Beiträge auf Deutsch sind ebenso willkommen).
+
+## Lizenz
+
+[MIT](LICENSE). Subnautica 2 und alle zugehörigen Namen gehören ihren jeweiligen Eigentümern. Dieses Repository enthält keine Spieldateien.

@@ -1,0 +1,33 @@
+name: Translation / Übersetzung
+description: Add or fix a language. / Sprache hinzufügen oder korrigieren.
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language / Sprache
+      description: Name and the code from the log line `language: xx`.
+      placeholder: "French (fr)"
+    validations:
+      required: true
+  - type: textarea
+    id: texts
+    attributes:
+      label: Texts / Texte
+      description: Translate the `en` block from `TEXTS` in `WaterFilter/Scripts/main.lua`. Keep `%d` placeholders.
+      render: lua
+      value: |
+        xx = {
+            recipe_name = "Water Filter / Metal Farm",
+            recipe_desc = "Without a seed: filters water into a locker labelled 'Water' while powered. " ..
+                          "With a metal seed: normal Metal Farm. Very high power use.",
+            nopower     = "Water filter: no power",
+            full        = "Water filter: locker full (%d water)",
+            running     = "Water filter: %d/%d water, next in %d:%02d",
+        },
+    validations:
+      required: true
+  - type: input
+    id: label
+    attributes:
+      label: Word for "water" (lower case) / Wort für „Wasser“ (klein)

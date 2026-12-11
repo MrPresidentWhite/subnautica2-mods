@@ -1,0 +1,66 @@
+name: Bug report / Fehlerbericht
+description: Something does not work. / Etwas funktioniert nicht.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or German is fine. / Englisch oder Deutsch ist okay.
+        Please check the [limitations](../blob/main/README.md#limitations-and-known-issues) first.
+  - type: dropdown
+    id: mod
+    attributes:
+      label: Mod
+      options:
+        - PermanentHarp (harp / Harfe)
+        - WaterFilter (water filter / Wasserfilter)
+        - Installer / Uninstaller
+        - Other / Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Game build / Spiel-Build
+      description: Shown in the main menu. / Steht im Hauptmenü.
+      placeholder: "326"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game mode / Spielmodus
+      options:
+        - Single player / Einzelspieler
+        - Multiplayer, I am host / Mehrspieler, ich bin Host
+        - Multiplayer, I am client / Mehrspieler, ich bin Mitspieler
+    validations:
+      required: true
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options:
+        - Steam
+        - Other / Andere
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Was ist passiert?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Lines with [PermanentHarp] / [WaterFilter] / Error from
+        `<game>\Subnautica2\Binaries\Win64\ue4ss\UE4SS.log`
+      render: text
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods / Andere Mods
+      description: Contents of `ue4ss\Mods\mods.txt`, if you use other mods.
+      render: text

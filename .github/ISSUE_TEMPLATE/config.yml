@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: UE4SS problems / Probleme mit UE4SS
+    url: https://github.com/UE4SS-RE/RE-UE4SS/issues
+    about: Crashes or problems of the mod loader itself. / Abstürze oder Probleme des Mod-Loaders selbst.

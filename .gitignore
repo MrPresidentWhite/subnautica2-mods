@@ -1,0 +1,5 @@
+dist/
+.impeccable/
+harp_location.txt
+dump.txt
+*.log

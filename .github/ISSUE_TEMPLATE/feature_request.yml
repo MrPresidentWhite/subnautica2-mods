@@ -1,0 +1,16 @@
+name: Feature request / Idee
+description: Suggest an improvement. / Verbesserung vorschlagen.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea / Idee
+      description: What should the mod do, and why? / Was soll der Mod tun, und warum?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives / Alternativen
+      description: Other ways you thought about (optional).
