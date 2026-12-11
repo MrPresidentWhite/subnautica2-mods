@@ -92,6 +92,7 @@ Alle anderen Metallfarmen bleiben normale Metallfarmen, auch laufende Farmen in 
 |---|---|
 | `Wasserfilter: 3/10 Wasser, naechstes in 0:45` | Läuft. |
 | `Wasserfilter: kein Strom` | Strom anschließen. |
+| `Wasserfilter: pausiert (niemand in der Naehe)` | Kein Strom gemeldet und kein Spieler innerhalb 200 m. Läuft von selbst weiter. |
 | `Wasserfilter: Schrank voll (10 Wasser)` | Wasser entnehmen. |
 
 Mehrere Filter dürfen denselben Schrank füllen. Jeder Filter beliefert den nächsten beschrifteten Schrank.
@@ -118,6 +119,7 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 | `LABELS` | Wörter, die den Schrank markieren | `{ "wasser", "water" }` |
 | `LOCKER_RANGE` | Reichweite in cm | `5000` (50 m) |
 | `ANNOUNCE` | Meldung an alle Spieler bei Statuswechsel | `true` |
+| `PLAYER_RANGE` | Ohne Spieler in dieser Nähe pausiert „kein Strom“ still (cm) | `20000` (200 m) |
 | `LANGUAGE` | `"auto"`, `"de"` oder `"en"` | `"auto"` |
 
 **Dauer-Harfe:** `<Spiel>\Subnautica2\Binaries\Win64\ue4ss\Mods\PermanentHarp\Scripts\main.lua`
@@ -155,7 +157,7 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 
 - Wasser entsteht aus dem Nichts. Es gibt keine Rezeptkosten, nur die Farm braucht Strom.
 - Ob eine leere Metallfarm wirklich Strom verbraucht, ist nicht geprüft. Der Filter prüft nur, ob die Farm Strom hat.
-- **Die Basis muss in der Nähe des Hosts sein.** Das Spiel lädt die Welt nur in einem bestimmten Umkreis um den Host vollständig. Entfernt sich der Host weit genug von der Basis, kann der Filter **„kein Strom“** melden (auch als Nachricht an alle), obwohl die Basis Strom hat. Die Produktion pausiert, bis der Host zurückkommt. Eine Basis weit weg von allen produziert ebenfalls kein Wasser.
+- **Die Basis muss in der Nähe des Hosts sein.** Das Spiel lädt die Welt nur in einem bestimmten Umkreis um den Host vollständig. Weit weg kann die Farm stromlos wirken, obwohl die Basis Strom hat. Ist dann kein Spieler innerhalb 200 m (`PLAYER_RANGE`), **pausiert der Filter still** („pausiert (niemand in der Naehe)“), statt „kein Strom“ zu melden, und läuft weiter, sobald jemand zurückkommt. Ist ein Mitspieler an der Basis, der Host aber weit weg, kann trotzdem „kein Strom“ erscheinen. Eine Basis weit weg von allen produziert kein Wasser.
 - Der Status-Titel wird beim Host gesetzt. **Mitspieler sehen evtl. den normalen Stauraum-Titel.** Das Wasser selbst kommt bei allen an.
 - Statusmeldungen an alle Spieler erscheinen in der Spielsprache des **Hosts**.
 - Die Spielsprache wird einmal pro Spielstart erkannt. Nach einem Sprachwechsel das Spiel neu starten.

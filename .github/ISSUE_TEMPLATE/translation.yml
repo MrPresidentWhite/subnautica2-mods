@@ -22,6 +22,7 @@ body:
             recipe_desc = "Without a seed: filters water into a locker labelled 'Water' while powered. " ..
                           "With a metal seed: normal Metal Farm. Very high power use.",
             nopower     = "Water filter: no power",
+            paused      = "Water filter: paused (nobody nearby)",
             full        = "Water filter: locker full (%d water)",
             running     = "Water filter: %d/%d water, next in %d:%02d",
         },

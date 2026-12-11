@@ -92,6 +92,7 @@ All other Metal Farms stay normal Metal Farms, including running farms in existi
 |---|---|
 | `Water filter: 3/10 water, next in 0:45` | Running. |
 | `Water filter: no power` | Connect power. |
+| `Water filter: paused (nobody nearby)` | No power reported and no player within 200 m. Comes back on its own. |
 | `Water filter: locker full (10 water)` | Take water out. |
 
 Several filters may fill the same locker. Each filter supplies the nearest labelled locker.
@@ -118,6 +119,7 @@ Open the file with a text editor (for example Notepad) and change the values at 
 | `LABELS` | Words that mark the locker | `{ "wasser", "water" }` |
 | `LOCKER_RANGE` | Range in cm | `5000` (50 m) |
 | `ANNOUNCE` | Message to all players on status changes | `true` |
+| `PLAYER_RANGE` | Without a player this close, "no power" pauses quietly (cm) | `20000` (200 m) |
 | `LANGUAGE` | `"auto"`, `"de"` or `"en"` | `"auto"` |
 
 **Permanent Harp:** `<game>\Subnautica2\Binaries\Win64\ue4ss\Mods\PermanentHarp\Scripts\main.lua`
@@ -155,7 +157,7 @@ Open the file with a text editor (for example Notepad) and change the values at 
 
 - Water is created from nothing. There is no recipe cost; only the farm's power requirement applies.
 - Whether an empty Metal Farm actually draws power is not verified. The filter only checks that the farm is powered.
-- **The base must be near the host.** The game only fully loads the world in a certain radius around the host. If the host moves far enough away from the base, the filter can report **"no power"** (and announce it), even though the base has power. Production pauses until the host comes back. A base far away from everyone does not produce water either.
+- **The base must be near the host.** The game only fully loads the world in a certain radius around the host. Far away, the farm can look unpowered even though the base has power. If no player is within 200 m (`PLAYER_RANGE`), the filter then **pauses quietly** ("paused (nobody nearby)") instead of announcing "no power", and continues when someone comes back. If a client is at the base while the host is far away, the filter may still report "no power". A base far away from everyone does not produce water.
 - The status title is set on the host. **Other players may see the normal storage title.** The water itself arrives for everyone.
 - Status messages to all players use the **host's** game language.
 - The game language is detected once per game start. After changing the language, restart the game.

@@ -14,6 +14,8 @@ local LOCKER_RANGE   = 5000  -- cm (50 m), keeps a farm from filling another bas
 local CHECK_INTERVAL = 5     -- seconds between checks
 local ANNOUNCE       = true  -- message to all players on status changes
 local LANGUAGE       = "auto" -- "auto" = game language, or "de" / "en"
+local PLAYER_RANGE   = 20000 -- cm (200 m): "no power" with no player this close = base not fully
+                             -- loaded, so the filter pauses quietly instead of announcing it
 -------------------------------------------------------------------------------
 
 local WATER_PATH  = "/Game/Data/ItemType/DA_Water_ItemType.DA_Water_ItemType"
@@ -33,6 +35,7 @@ local TEXTS = {
         recipe_desc = "Without a seed: filters water into a locker labelled 'Water' while powered. " ..
                       "With a metal seed: normal Metal Farm. Very high power use.",
         nopower     = "Water filter: no power",
+        paused      = "Water filter: paused (nobody nearby)",
         full        = "Water filter: locker full (%d water)",
         running     = "Water filter: %d/%d water, next in %d:%02d",
     },
@@ -41,6 +44,7 @@ local TEXTS = {
         recipe_desc = "Ohne Samen: filtert mit Strom Wasser in einen Schrank, der mit 'Wasser' beschriftet ist. " ..
                       "Mit Metall-Samen: normale Metallfarm. Sehr hoher Energieverbrauch.",
         nopower     = "Wasserfilter: kein Strom",
+        paused      = "Wasserfilter: pausiert (niemand in der Naehe)",
         full        = "Wasserfilter: Schrank voll (%d Wasser)",
         running     = "Wasserfilter: %d/%d Wasser, naechstes in %d:%02d",
     },
@@ -134,6 +138,19 @@ local function nearestLocker(farm)
     return best
 end
 
+local function playerNear(farm)
+    local here = farm:K2_GetActorLocation()
+    for _, pc in ipairs(FindAllOf("PlayerController") or {}) do
+        if valid(pc) then
+            local pawn = pc.Pawn
+            if valid(pawn) and dist2(here, pawn:K2_GetActorLocation()) < PLAYER_RANGE * PLAYER_RANGE then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 local function setTitle(farm, s, text)
     local inv = farm.InventoryComponent
     if not valid(inv) then return end
@@ -141,12 +158,12 @@ local function setTitle(farm, s, text)
     inv.InventoryName = FText(text)
 end
 
-local function setStatus(farm, s, status, title)
+local function setStatus(farm, s, status, title, quiet)
     setTitle(farm, s, title)
     if s.status ~= status then
         s.status = status
         log(farm:GetFName():ToString() .. ": " .. title)
-        if ANNOUNCE then
+        if ANNOUNCE and not quiet then
             pcall(function()
                 local lib = StaticFindObject("/Script/UWEGameplayMessageRuntime.Default__UWEGameplayMessageBPLibrary")
                 lib:BroadcastStringMessageToAllPlayers(farm, title)
@@ -180,6 +197,9 @@ local function tickFarm(farm)
         return
     end
     if not farm:IsPowered() then
+        -- Far from every player the base is only partly loaded and the farm
+        -- can look unpowered. Pause quietly then; elapsed time is kept.
+        if not playerNear(farm) then return setStatus(farm, s, "paused", T("paused"), true) end
         return setStatus(farm, s, "nopower", T("nopower"))
     end
 
