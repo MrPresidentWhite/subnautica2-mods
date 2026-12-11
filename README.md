@@ -6,6 +6,11 @@ A collection of Lua mods for **Subnautica 2** (Early Access). All mods come in o
 
 ## Mods
 
+> [!WARNING]
+> **Story spoiler (PermanentHarp):** this README names the Leviathan Harp and the Collector Leviathan from the story.
+> The mod also starts the harp even if you have not reached it in the story yet, which can skip or give away story moments.
+> Best used after you have unlocked the harp yourself. It only affects the Collector Leviathan, no other leviathans.
+
 | Mod | What it does |
 |---|---|
 | **[PermanentHarp](#permanent-harp)** | Keeps the Leviathan Harp playing all the time. The **Collector Leviathan** stays at the harp instead of hunting players. |
