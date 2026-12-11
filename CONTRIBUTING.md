@@ -60,6 +60,16 @@ Avoid F8: it opens the game's feedback menu. Cheat console commands are disabled
 | Water item | `/Game/Data/ItemType/DA_Water_ItemType.DA_Water_ItemType` |
 | Message to all | `Default__UWEGameplayMessageBPLibrary:BroadcastStringMessageToAllPlayers(worldContext, text)` |
 
+## Settings
+
+The installer keeps users' changed settings across updates. For that it reads the `Settings` block of each mod's `main.lua`:
+
+- The block starts with a `-- Settings` line and ends at the next dashed line.
+- Each setting is **one line**: `local NAME = value -- comment`, with `NAME` in upper case.
+- Renaming a setting counts as removing the old one and adding a new one (users lose their value).
+
+On install it saves the shipped file as `Scripts/main.default.lua` to tell user changes from old defaults. Tests: section C of `tools/test_installer.ps1`.
+
 ## Adding a language
 
 In-game texts live in the `TEXTS` table at the top of `package/mod/WaterFilter/Scripts/main.lua`.

@@ -130,7 +130,7 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 | `PLAY_TIME` | Sekunden pro Harfen-Aktivierung (wird automatisch erneuert) | `3600` |
 | `OVERRIDE_LOCATION` | Collector an einen anderen Ort locken statt zur Harfe | `nil` |
 
-> Ein erneutes `Install.bat` überschreibt geänderte Werte.
+**Updaten:** Führt man `Install.bat` erneut aus (z.B. für eine neue Version), findet es die geänderten Einstellungen, listet sie auf und fragt **„Bisherige Werte beibehalten? [J/n]“**. `J` (oder Enter) behält die eigenen Werte, `n` setzt alles auf Standard zurück. Neue Einstellungen einer neuen Version kommen mit ihrem Standardwert dazu; entfallene Einstellungen werden aufgelistet und entfernt.
 
 `<Spiel>` ist meist `C:\Program Files (x86)\Steam\steamapps\common\Subnautica2` oder der gleiche Pfad in einer anderen Steam-Bibliothek.
 

@@ -2,7 +2,8 @@
 # Works with Windows PowerShell 5.1. Run via Install.bat / Uninstall.bat.
 # Optional: -Win64Dir <...\Subnautica2\Binaries\Win64> skips the search,
 #           -UE4SSZip <file.zip> installs UE4SS from a local zip instead of GitHub.
-param([switch]$Uninstall, [string]$Win64Dir, [string]$UE4SSZip)
+#           -KeepSettings yes|no answers the "keep your changed settings?" question.
+param([switch]$Uninstall, [string]$Win64Dir, [string]$UE4SSZip, [ValidateSet('ask', 'yes', 'no')][string]$KeepSettings = 'ask')
 
 $ErrorActionPreference = 'Stop'
 $SteamApp  = '1962700'
@@ -17,6 +18,34 @@ function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 # German if Windows is German, else English.
 $IsDE = (Get-UICulture).TwoLetterISOLanguageName -eq 'de'
 function L($de, $en) { if ($IsDE) { $de } else { $en } }
+
+# Settings are the single-line "local NAME = value -- comment" entries
+# between the "-- Settings" header and the next dashed line of a mod's main.lua.
+$SettingRx = '^(local\s+([A-Z][A-Z0-9_]*)\s*=\s*)(.+?)(\s*(?:--.*)?)$'
+$Utf8      = New-Object Text.UTF8Encoding $false
+
+function Get-Settings($file) {
+    $h = [ordered]@{}
+    if (-not (Test-Path $file)) { return $h }
+    $in = $false
+    foreach ($line in [IO.File]::ReadAllLines($file, $Utf8)) {
+        if ($line -match '^-- Settings') { $in = $true; continue }
+        if (-not $in) { continue }
+        if ($line -match '^-{10,}') { if ($h.Count) { break } else { continue } }
+        if ($line -match $SettingRx) { $h[$matches[2]] = $matches[3] }
+    }
+    return $h
+}
+
+# Writes the user's values into a freshly copied main.lua; new settings keep their default.
+function Set-Settings($file, $values) {
+    $lines = [IO.File]::ReadAllLines($file, $Utf8) | ForEach-Object {
+        if ($_ -match $SettingRx -and $values.Contains($matches[2])) {
+            $matches[1] + $values[$matches[2]] + $matches[4]
+        } else { $_ }
+    }
+    [IO.File]::WriteAllLines($file, [string[]]$lines, $Utf8)
+}
 
 function Find-Win64 {
     $libs = @()
@@ -145,9 +174,50 @@ try {
         Say (L 'UE4SS bereits vorhanden, wird mitbenutzt.' 'UE4SS already present, using it.')
     }
 
+    # Settings the user changed in an installed version: what was installed differs
+    # from what that version shipped (main.default.lua). Older installs have no
+    # snapshot, then the new defaults are the reference.
+    $keep = @{}; $report = @(); $added = @(); $dropped = @()
+    foreach ($m in $ourMods) {
+        $scripts = Join-Path $mods "$m\Scripts"
+        if (-not (Test-Path "$scripts\main.lua")) { continue }
+        $cur  = Get-Settings "$scripts\main.lua"
+        $new  = Get-Settings (Join-Path $Root "mod\$m\Scripts\main.lua")
+        $base = if (Test-Path "$scripts\main.default.lua") { Get-Settings "$scripts\main.default.lua" } else { $new }
+        $keep[$m] = [ordered]@{}
+        foreach ($k in $cur.Keys) {
+            if ($base.Contains($k) -and $cur[$k] -eq $base[$k]) { continue }
+            if ($new.Contains($k)) {
+                $keep[$m][$k] = $cur[$k]
+                $report += "  $m  $k = $($cur[$k])   (" + (L 'Standard' 'default') + ": $($new[$k]))"
+            } else { $dropped += "  $m  $k = $($cur[$k])" }
+        }
+        foreach ($k in $new.Keys) { if (-not $cur.Contains($k)) { $added += "  $m  $k = $($new[$k])" } }
+    }
+    $keepIt = $false
+    if ($report) {
+        Say ''
+        Say (L 'Bei der Installation werden die Einstellungen der Mods ueberschrieben.' 'Installing overwrites the mods'' settings.') 'Yellow'
+        Say (L 'Diese Werte hast du geaendert:' 'You changed these values:') 'Yellow'
+        $report | ForEach-Object { Say $_ }
+        if ($dropped) { Say (L 'Gibt es nicht mehr (entfallen):' 'No longer exist (dropped):'); $dropped | ForEach-Object { Say $_ } }
+        $keepIt = switch ($KeepSettings) {
+            'yes'   { $true }
+            'no'    { $false }
+            default { "$(Read-Host (L 'Bisherige Werte beibehalten? [J/n]' 'Keep your values? [Y/n]'))".Trim() -notmatch '^n' }
+        }
+    }
+    if ($added) { Say (L 'Neue Einstellungen (mit Standardwert):' 'New settings (with default value):'); $added | ForEach-Object { Say $_ } }
+
     New-Item $mods -ItemType Directory -Force | Out-Null
     foreach ($m in $ourMods) {
         Copy-Item (Join-Path $Root "mod\$m") $mods -Recurse -Force
+        $scripts = Join-Path $mods "$m\Scripts"
+        Copy-Item "$scripts\main.lua" "$scripts\main.default.lua" -Force
+        if ($keepIt -and $keep[$m] -and $keep[$m].Count) {
+            Set-Settings "$scripts\main.lua" $keep[$m]
+            Say ("$m" + (L ': eigene Einstellungen uebernommen.' ': your settings kept.')) 'Green'
+        }
         if ((Test-Path $modsTxt) -and -not (Select-String $modsTxt -Pattern "^\s*$m\s*:" -Quiet)) {
             Add-Content $modsTxt "$m : 1"
         }

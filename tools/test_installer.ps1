@@ -3,8 +3,8 @@ $setup = 'C:\Development\subnautica_2_mod\package\installer\setup.ps1'
 $base  = Join-Path $env:TEMP 'ph_installer_test'
 $env:LOCALAPPDATA = Join-Path $base "localappdata"   # no saves here, so no backups on the real desktop
 if (Test-Path $base) { Remove-Item $base -Recurse -Force }
-function Run($w, [switch]$u, $zip) {
-    $a = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$setup,'-Win64Dir',$w)
+function Run($w, [switch]$u, $zip, $keep = 'no') {
+    $a = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$setup,'-Win64Dir',$w,'-KeepSettings',$keep)
     if ($u) { $a += '-Uninstall' }; if ($zip) { $a += @('-UE4SSZip',$zip) }
     & powershell.exe @a | Out-Null; if ($LASTEXITCODE) { throw "setup failed ($LASTEXITCODE)" }
 }
@@ -45,5 +45,23 @@ Check (-not (Test-Path "$w\ue4ss\installed_by_PermanentHarp.txt")) 'B install: n
 Run $w -u
 Check ((Test-Path "$w\ue4ss\Mods\OtherMod") -and (Test-Path "$w\dwmapi.dll")) 'B uninstall: UE4SS and foreign mod kept'
 Check ((Get-Content "$w\ue4ss\Mods\mods.txt") -contains 'OtherMod : 1') 'B uninstall: foreign mods.txt entry kept'
+# C: settings migration
+$w = Join-Path $base 'C\Subnautica2\Binaries\Win64'; New-Item $w -ItemType Directory -Force | Out-Null
+Run $w -zip $zip
+$lua = "$w\ue4ss\Mods\WaterFilter\Scripts\main.lua"
+function Setting($k) { (Select-String $lua -Pattern "^local $k\s*=" | Select-Object -First 1).Line }
+Check (Test-Path "$w\ue4ss\Mods\WaterFilter\Scripts\main.default.lua") 'C install: default snapshot written'
+(Get-Content $lua) -replace '^(local INTERVAL\s*=\s*)60', '${1}30' | Set-Content $lua
+Run $w -keep yes
+Check ((Setting INTERVAL) -match '= 30\s+-- seconds per water') 'C keep: changed value kept, comment intact'
+Check ((Setting MAX_WATER) -match '= 10\b') 'C keep: unchanged value stays default'
+Run $w -keep no
+Check ((Setting INTERVAL) -match '= 60\b') 'C overwrite: value reset to default'
+# old install (no snapshot) without PLAYER_RANGE: new setting must be added, user value kept
+(Get-Content $lua) -replace '^(local INTERVAL\s*=\s*)60', '${1}45' | Where-Object { $_ -notmatch '^local PLAYER_RANGE' } | Set-Content $lua
+Remove-Item "$w\ue4ss\Mods\WaterFilter\Scripts\main.default.lua"
+Run $w -keep yes
+Check (((Setting INTERVAL) -match '= 45\b') -and ((Setting PLAYER_RANGE) -match '= 20000\b')) 'C migrate: old value kept, new setting added'
+Check (-not (Select-String $lua -Pattern '^\uFEFF' -Quiet) -and ([IO.File]::ReadAllBytes($lua)[0] -ne 0xEF)) 'C migrate: main.lua written without BOM'
 Remove-Item $base -Recurse -Force
 Write-Host 'ALL PASSED'
