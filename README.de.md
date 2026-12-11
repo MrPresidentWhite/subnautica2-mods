@@ -140,7 +140,7 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 - Der Installer unterstützt nur **Steam unter Windows**. Andere Stores (z.B. Xbox / Game Pass) unterstützt der Installer nicht, sie sind ungetestet.
 - Funktioniert nicht auf dem **Experimental-Branch**.
 - Die Mods laufen nur beim **Host**. Hat der Host die Mods nicht, passiert bei Mitspielern nichts.
-- **Mehrspieler ist noch nicht getestet.** Alles wurde im Einzelspieler getestet. Bitte Ergebnisse melden.
+- Getestet im Einzelspieler und im Mehrspieler (Host mit Mods, Mitspieler ohne). Beide Mods funktionieren im Mehrspieler.
 - Die Mods fügen keine neuen Gegenstände oder Gebäude hinzu. Der Spielstand lässt sich auch ohne Mods laden.
 - UE4SS wird aus den offiziellen [RE-UE4SS-Releases](https://github.com/UE4SS-RE/RE-UE4SS/releases) geladen (Experimental-Build, der Subnautica 2 unterstützt).
 
@@ -155,7 +155,7 @@ Die Datei mit einem Texteditor (z.B. Notepad) öffnen und oben im Abschnitt `Set
 
 - Wasser entsteht aus dem Nichts. Es gibt keine Rezeptkosten, nur die Farm braucht Strom.
 - Ob eine leere Metallfarm wirklich Strom verbraucht, ist nicht geprüft. Der Filter prüft nur, ob die Farm Strom hat.
-- Es werden nur **geladene** Farmen und Schränke behandelt, also meist die in der Nähe eines Spielers. Eine Basis weit weg von allen produziert kein Wasser.
+- **Die Basis muss in der Nähe des Hosts sein.** Das Spiel lädt die Welt nur in einem bestimmten Umkreis um den Host vollständig. Entfernt sich der Host weit genug von der Basis, kann der Filter **„kein Strom“** melden (auch als Nachricht an alle), obwohl die Basis Strom hat. Die Produktion pausiert, bis der Host zurückkommt. Eine Basis weit weg von allen produziert ebenfalls kein Wasser.
 - Der Status-Titel wird beim Host gesetzt. **Mitspieler sehen evtl. den normalen Stauraum-Titel.** Das Wasser selbst kommt bei allen an.
 - Statusmeldungen an alle Spieler erscheinen in der Spielsprache des **Hosts**.
 - Die Spielsprache wird einmal pro Spielstart erkannt. Nach einem Sprachwechsel das Spiel neu starten.

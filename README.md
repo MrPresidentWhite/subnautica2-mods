@@ -140,7 +140,7 @@ Open the file with a text editor (for example Notepad) and change the values at 
 - The installer supports **Steam on Windows** only. Other stores (for example Xbox / Game Pass) are not supported by the installer and untested.
 - Does not work on the **experimental branch**.
 - The mods only run on the **host**. On a client without the host having the mods, nothing happens.
-- **Multiplayer has not been tested yet.** Everything was tested in single player. Please report your results.
+- Tested in single player and multiplayer (host with the mods, client without). Both mods work in multiplayer.
 - The mods add no new items or buildings. Your save stays loadable without the mods.
 - UE4SS is downloaded from the official [RE-UE4SS releases](https://github.com/UE4SS-RE/RE-UE4SS/releases) (experimental build, which is the one that supports Subnautica 2).
 
@@ -155,7 +155,7 @@ Open the file with a text editor (for example Notepad) and change the values at 
 
 - Water is created from nothing. There is no recipe cost; only the farm's power requirement applies.
 - Whether an empty Metal Farm actually draws power is not verified. The filter only checks that the farm is powered.
-- Only farms and lockers that are **loaded** are handled, which usually means near a player. A base far away from everyone does not produce water.
+- **The base must be near the host.** The game only fully loads the world in a certain radius around the host. If the host moves far enough away from the base, the filter can report **"no power"** (and announce it), even though the base has power. Production pauses until the host comes back. A base far away from everyone does not produce water either.
 - The status title is set on the host. **Other players may see the normal storage title.** The water itself arrives for everyone.
 - Status messages to all players use the **host's** game language.
 - The game language is detected once per game start. After changing the language, restart the game.
