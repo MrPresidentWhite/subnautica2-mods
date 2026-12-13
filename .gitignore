@@ -3,3 +3,4 @@ dist/
 harp_location.txt
 dump.txt
 *.log
+.claude/

@@ -2,7 +2,9 @@
 
 [English](README.md) | **Deutsch**
 
-Eine Sammlung von Lua-Mods für **Subnautica 2** (Early Access). Alle Mods kommen in einem Paket mit Ein-Klick-Installer für Windows.
+Eine Sammlung von Lua-Mods für **Subnautica 2** (Early Access): eine **dauerhafte Leviathan-Harfe**, die den Collector Leviathan fernhält, und ein **Wasserfilter**, der aus einer leeren Metallfarm Trinkwasser macht. Alle Mods kommen in einem Paket mit Ein-Klick-Installer für Windows (UE4SS).
+
+**Webseite:** https://mrpresidentwhite.github.io/subnautica2-mods/de/
 
 ## Mods
 

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnautica 2 Mods: Permanent Leviathan Harp and Water Filter (UE4SS)</title>
+<meta name="description" content="Free Subnautica 2 mods with a one-click installer: keep the Leviathan Harp playing so the Collector Leviathan stays away, and turn an empty Metal Farm into a water filter. Spoiler-safe, works in multiplayer.">
+<link rel="canonical" href="https://mrpresidentwhite.github.io/subnautica2-mods/">
+<link rel="alternate" hreflang="en" href="https://mrpresidentwhite.github.io/subnautica2-mods/">
+<link rel="alternate" hreflang="de" href="https://mrpresidentwhite.github.io/subnautica2-mods/de/">
+<link rel="alternate" hreflang="x-default" href="https://mrpresidentwhite.github.io/subnautica2-mods/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subnautica 2 Mods: Permanent Leviathan Harp and Water Filter">
+<meta property="og:description" content="Keep the Collector Leviathan at the harp and get water from an empty Metal Farm. One-click installer for Windows, spoiler-safe.">
+<meta property="og:url" content="https://mrpresidentwhite.github.io/subnautica2-mods/">
+<meta property="og:image" content="https://mrpresidentwhite.github.io/subnautica2-mods/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a3644">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Subnautica 2 Mods (Permanent Harp, Water Filter)",
+  "description": "Lua mods for Subnautica 2 (UE4SS) with a one-click installer: a permanent Leviathan Harp that keeps the Collector Leviathan away, and a water filter made from an empty Metal Farm.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "url": "https://mrpresidentwhite.github.io/subnautica2-mods/",
+  "downloadUrl": "https://github.com/MrPresidentWhite/subnautica2-mods/releases/latest/download/Subnautica2-Mods.zip",
+  "codeRepository": "https://github.com/MrPresidentWhite/subnautica2-mods",
+  "license": "https://opensource.org/licenses/MIT",
+  "inLanguage": ["en", "de"],
+  "author": { "@type": "Person", "name": "MrPresidentWhite", "url": "https://github.com/MrPresidentWhite" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I keep the leviathans away in Subnautica 2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Permanent Harp mod keeps the Leviathan Harp playing all the time, so the Collector Leviathan stays at the harp instead of hunting players. It only affects the Collector Leviathan, not other leviathans." } },
+    { "@type": "Question", "name": "Does the harp mod spoil the story?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. In a new save it waits until you have played the harp yourself in the story. Pressing F7 starts it earlier if you want." } },
+    { "@type": "Question", "name": "How do I get water from a Metal Farm in Subnautica 2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With the Water Filter mod, a powered Metal Farm without a metal seed puts 1 water per minute into a locker labelled Water within 50 m, up to 10 water." } },
+    { "@type": "Question", "name": "Do other players need the mods in multiplayer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Only the host installs the mods. Players who join need nothing." } },
+    { "@type": "Question", "name": "Can I still load my save without the mods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The mods add no new items or buildings. After uninstalling, water filters are normal Metal Farms again and the water in lockers stays." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="gauge" aria-hidden="true"><div class="gauge-mark"><span class="gauge-read"><span class="gauge-num">0</span> <small>m</small></span></div></div>
+
+<div class="page">
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./">Subnautica 2 Mods</a>
+  <nav class="lang" aria-label="Language"><a href="./" aria-current="page" hreflang="en">English</a> <a href="de/" hreflang="de" lang="de">Deutsch</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Subnautica 2 Mods</h1>
+  <p class="lede">Keep the Leviathan Harp playing for good, and turn an empty Metal Farm into a water filter. Both mods come in one download with an installer that does the setup for you.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/MrPresidentWhite/subnautica2-mods/releases/latest/download/Subnautica2-Mods.zip">Download the mods</a>
+    <a class="btn btn-ghost" href="https://github.com/MrPresidentWhite/subnautica2-mods">View on GitHub</a>
+  </div>
+  <p class="fine">Free and open source. For Windows and the Steam version of the game. In multiplayer, only the host installs it.</p>
+
+  <div class="spoiler" role="note">
+    <p><strong>Story spoiler ahead.</strong> This page names the Leviathan Harp and the Collector Leviathan from the story.</p>
+    <p>The mod itself stays quiet: in a new save it waits until you have played the harp yourself. You can start it earlier with <kbd>F7</kbd>.</p>
+  </div>
+</section>
+
+<section id="mods" aria-labelledby="mods-h">
+  <h2 id="mods-h">The mods</h2>
+  <div class="mods">
+    <article class="mod" id="permanent-harp">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 42V8c10 0 22 6 26 18"/><path d="M12 42h28l-2-16"/><path d="M18 10v32M24 12.5V42M30 16.5V42M35 21.5V42"/></svg>
+      <h3>Permanent Harp</h3>
+      <p>The Leviathan Harp keeps playing all the time. The Collector Leviathan stays at the harp instead of hunting you and your friends.</p>
+      <ul>
+        <li>Starts on its own once you have played the harp in this save.</li>
+        <li><kbd>F7</kbd> starts or stops it at any time.</li>
+        <li>No need to swim to the harp. Its position is built in.</li>
+        <li>Only the Collector Leviathan is affected. Other leviathans behave as usual.</li>
+      </ul>
+    </article>
+    <article class="mod" id="water-filter">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M24 5C18 14 12 21 12 29a12 12 0 0 0 24 0c0-8-6-15-12-24z"/><path d="M17 29h14M19 34h10"/></svg>
+      <h3>Water Filter</h3>
+      <p>A powered Metal Farm without a seed becomes a water filter. It puts 1 water per minute into a nearby locker labelled “Water”, up to 10.</p>
+      <ul>
+        <li>Place the locker within 50 m of the farm. “Water” or “Wasser” in the label both work.</li>
+        <li>Take water out and the filter refills it.</li>
+        <li>Put a seed in and it is a normal Metal Farm again.</li>
+        <li>Open the farm to see its status: water count, time to the next one, power.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="install" aria-labelledby="install-h">
+  <h2 id="install-h">Install in a few minutes</h2>
+  <ol class="steps">
+    <li><strong>Close Subnautica 2.</strong></li>
+    <li><strong>Download and unzip</strong> <a href="https://github.com/MrPresidentWhite/subnautica2-mods/releases/latest/download/Subnautica2-Mods.zip"><code>Subnautica2-Mods.zip</code></a> anywhere, for example on the desktop.</li>
+    <li><strong>Double-click <code>Install.bat</code>.</strong>
+      <p>It finds the game, backs up your saves to the desktop, installs the mod loader UE4SS if needed and copies the mods. Mods you already have are left alone.</p></li>
+    <li><strong>Start the game through Steam</strong> as usual.</li>
+  </ol>
+  <div class="panel measure">
+    <p>If Windows shows “Windows protected your PC”, click <em>More info</em> and then <em>Run anyway</em>. The installer is a plain text script you can read first.</p>
+    <p style="margin:0"><strong>Updating:</strong> close the game and double-click <code>Update.bat</code>. It downloads the latest version and asks whether to keep the settings you changed.</p>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <div class="faq">
+    <details>
+      <summary>How do I keep the leviathans away?</summary>
+      <p>Install the Permanent Harp mod. The harp keeps playing, so the Collector Leviathan stays there instead of hunting players. It only affects the Collector Leviathan, not other leviathans.</p>
+    </details>
+    <details>
+      <summary>Does the harp mod spoil the story?</summary>
+      <p>No. In a new save it waits until you have played the harp yourself. If you want it earlier, press <kbd>F7</kbd>. Set <code>AUTO_START = false</code> if it should only ever start with <kbd>F7</kbd>.</p>
+    </details>
+    <details>
+      <summary>Do my friends need the mods in multiplayer?</summary>
+      <p>No. Only the host installs them. Players who join need nothing. Both mods were tested in multiplayer.</p>
+    </details>
+    <details>
+      <summary>Why does the water filter say “no power”?</summary>
+      <p>The game only fully loads the world around the host. Far from the base, the farm can look unpowered. If nobody is within 200 m, the filter pauses quietly and carries on when someone comes back.</p>
+    </details>
+    <details>
+      <summary>Can I still load my save without the mods?</summary>
+      <p>Yes. The mods add no new items or buildings. After uninstalling, filters are normal Metal Farms again and the water in your lockers stays.</p>
+    </details>
+    <details>
+      <summary>How do I change settings or uninstall?</summary>
+      <p>Settings such as the interval, the maximum water or the <kbd>F7</kbd> key are at the top of each mod’s <code>main.lua</code>. To remove everything, double-click <code>Uninstall.bat</code>. The <a href="https://github.com/MrPresidentWhite/subnautica2-mods#settings">full guide</a> lists every setting.</p>
+    </details>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">Good to know</h2>
+  <ul class="limits">
+    <li>Subnautica 2 is in Early Access. A game update can break the mods until UE4SS catches up.</li>
+    <li>The installer supports Steam on Windows. Game Pass and the experimental branch are not supported.</li>
+    <li>The mods run on the host. Status messages use the host’s game language.</li>
+    <li>The filter creates water from nothing. Only the farm’s power requirement applies.</li>
+    <li>The base has to be near the host for the filter to see its power.</li>
+    <li>German and English in game, picked from the game language.</li>
+  </ul>
+  <p class="measure">Everything else, including troubleshooting and manual installation, is in the <a href="https://github.com/MrPresidentWhite/subnautica2-mods#readme">guide on GitHub</a>. Found a bug? <a href="https://github.com/MrPresidentWhite/subnautica2-mods/issues/new/choose">Open an issue</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Fan-made. Not affiliated with or endorsed by Unknown Worlds or KRAFTON. Use at your own risk; the installer backs up your saves.</p>
+  <p>MIT License. Made by <a href="https://github.com/MrPresidentWhite">MrPresidentWhite</a>.</p>
+</footer>
+</div>
+</div>
+<script src="depth.js"></script>
+</body>
+</html>

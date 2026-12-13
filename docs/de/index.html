@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnautica 2 Mods: Dauerhafte Leviathan-Harfe und Wasserfilter (UE4SS)</title>
+<meta name="description" content="Kostenlose Subnautica 2 Mods mit Ein-Klick-Installer: Die Leviathan-Harfe spielt dauerhaft, damit der Collector Leviathan fernbleibt, und eine leere Metallfarm wird zum Wasserfilter. Ohne Spoiler, funktioniert im Multiplayer.">
+<link rel="canonical" href="https://mrpresidentwhite.github.io/subnautica2-mods/de/">
+<link rel="alternate" hreflang="en" href="https://mrpresidentwhite.github.io/subnautica2-mods/">
+<link rel="alternate" hreflang="de" href="https://mrpresidentwhite.github.io/subnautica2-mods/de/">
+<link rel="alternate" hreflang="x-default" href="https://mrpresidentwhite.github.io/subnautica2-mods/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subnautica 2 Mods: Dauerhafte Leviathan-Harfe und Wasserfilter">
+<meta property="og:description" content="Der Collector Leviathan bleibt bei der Harfe, und eine leere Metallfarm liefert Wasser. Ein-Klick-Installer für Windows, ohne Spoiler.">
+<meta property="og:url" content="https://mrpresidentwhite.github.io/subnautica2-mods/de/">
+<meta property="og:image" content="https://mrpresidentwhite.github.io/subnautica2-mods/og-de.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a3644">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Subnautica 2 Mods (Dauer-Harfe, Wasserfilter)",
+  "description": "Lua-Mods für Subnautica 2 (UE4SS) mit Ein-Klick-Installer: eine dauerhaft spielende Leviathan-Harfe, die den Collector Leviathan fernhält, und ein Wasserfilter aus einer leeren Metallfarm.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "url": "https://mrpresidentwhite.github.io/subnautica2-mods/de/",
+  "downloadUrl": "https://github.com/MrPresidentWhite/subnautica2-mods/releases/latest/download/Subnautica2-Mods.zip",
+  "codeRepository": "https://github.com/MrPresidentWhite/subnautica2-mods",
+  "license": "https://opensource.org/licenses/MIT",
+  "inLanguage": ["de", "en"],
+  "author": { "@type": "Person", "name": "MrPresidentWhite", "url": "https://github.com/MrPresidentWhite" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Wie halte ich in Subnautica 2 die Leviathane fern?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Der Mod Dauer-Harfe lässt die Leviathan-Harfe dauerhaft spielen. Der Collector Leviathan bleibt dann bei der Harfe, statt Spieler zu jagen. Er wirkt nur auf den Collector Leviathan, nicht auf andere Leviathane." } },
+    { "@type": "Question", "name": "Spoilert der Harfen-Mod die Story?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nein. In einem neuen Spielstand wartet er, bis man die Harfe selbst in der Story gespielt hat. Mit F7 startet man ihn früher, wenn man will." } },
+    { "@type": "Question", "name": "Wie bekomme ich in Subnautica 2 Wasser aus einer Metallfarm?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mit dem Mod Wasserfilter legt eine Metallfarm mit Strom und ohne Metallsamen jede Minute 1 Wasser in einen Schrank mit der Beschriftung Wasser in bis zu 50 m Entfernung, bis 10 Wasser." } },
+    { "@type": "Question", "name": "Brauchen Mitspieler im Multiplayer die Mods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Nur der Host installiert die Mods. Wer beitritt, braucht nichts." } },
+    { "@type": "Question", "name": "Kann ich meinen Spielstand ohne die Mods weiter laden?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Die Mods fügen keine neuen Gegenstände oder Gebäude hinzu. Nach der Deinstallation sind Wasserfilter wieder normale Metallfarmen, das Wasser in den Schränken bleibt." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="gauge" aria-hidden="true"><div class="gauge-mark"><span class="gauge-read"><span class="gauge-num">0</span> <small>m</small></span></div></div>
+
+<div class="page">
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./">Subnautica 2 Mods</a>
+  <nav class="lang" aria-label="Sprache"><a href="../" hreflang="en" lang="en">English</a> <a href="./" aria-current="page" hreflang="de">Deutsch</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Subnautica 2 Mods</h1>
+  <p class="lede">Die Leviathan-Harfe spielt dauerhaft, und eine leere Metallfarm wird zum Wasserfilter. Beide Mods kommen in einem Download, mit einem Installer, der alles für dich einrichtet.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/MrPresidentWhite/subnautica2-mods/releases/latest/download/Subnautica2-Mods.zip">Mods herunterladen</a>
+    <a class="btn btn-ghost" href="https://github.com/MrPresidentWhite/subnautica2-mods">Auf GitHub ansehen</a>
+  </div>
+  <p class="fine">Kostenlos und Open Source. Für Windows und die Steam-Version des Spiels. Im Multiplayer installiert nur der Host.</p>
+
+  <div class="spoiler" role="note">
+    <p><strong>Achtung, Story-Spoiler.</strong> Diese Seite nennt die Leviathan-Harfe und den Collector Leviathan aus der Story.</p>
+    <p>Der Mod selbst verrät nichts: In einem neuen Spielstand wartet er, bis du die Harfe selbst gespielt hast. Mit <kbd>F7</kbd> startest du ihn früher.</p>
+  </div>
+</section>
+
+<section id="mods" aria-labelledby="mods-h">
+  <h2 id="mods-h">Die Mods</h2>
+  <div class="mods">
+    <article class="mod" id="dauer-harfe">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 42V8c10 0 22 6 26 18"/><path d="M12 42h28l-2-16"/><path d="M18 10v32M24 12.5V42M30 16.5V42M35 21.5V42"/></svg>
+      <h3>Dauer-Harfe</h3>
+      <p>Die Leviathan-Harfe spielt die ganze Zeit. Der Collector Leviathan bleibt bei der Harfe, statt dich und deine Freunde zu jagen.</p>
+      <ul>
+        <li>Startet von selbst, sobald du die Harfe in diesem Spielstand gespielt hast.</li>
+        <li><kbd>F7</kbd> startet oder stoppt sie jederzeit.</li>
+        <li>Du musst nicht zur Harfe schwimmen. Ihre Position ist eingebaut.</li>
+        <li>Wirkt nur auf den Collector Leviathan. Andere Leviathane verhalten sich wie immer.</li>
+      </ul>
+    </article>
+    <article class="mod" id="wasserfilter">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M24 5C18 14 12 21 12 29a12 12 0 0 0 24 0c0-8-6-15-12-24z"/><path d="M17 29h14M19 34h10"/></svg>
+      <h3>Wasserfilter</h3>
+      <p>Eine Metallfarm mit Strom und ohne Samen wird zum Wasserfilter. Sie legt jede Minute 1 Wasser in einen Schrank in der Nähe, der mit „Wasser“ beschriftet ist, bis 10 Stück.</p>
+      <ul>
+        <li>Schrank höchstens 50 m von der Farm entfernt aufstellen. „Wasser“ oder „Water“ in der Beschriftung, beides geht.</li>
+        <li>Nimmst du Wasser heraus, füllt der Filter nach.</li>
+        <li>Legst du einen Samen hinein, ist es wieder eine normale Metallfarm.</li>
+        <li>Öffne die Farm, um den Status zu sehen: Wassermenge, Zeit bis zum nächsten, Strom.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="installation" aria-labelledby="install-h">
+  <h2 id="install-h">In wenigen Minuten installiert</h2>
+  <ol class="steps">
+    <li><strong>Subnautica 2 beenden.</strong></li>
+    <li><strong>Herunterladen und entpacken:</strong> <a href="https://github.com/MrPresidentWhite/subnautica2-mods/releases/latest/download/Subnautica2-Mods.zip"><code>Subnautica2-Mods.zip</code></a> irgendwohin, zum Beispiel auf den Desktop.</li>
+    <li><strong><code>Install.bat</code> doppelklicken.</strong>
+      <p>Der Installer findet das Spiel, sichert deine Spielstände auf den Desktop, installiert bei Bedarf den Mod-Loader UE4SS und kopiert die Mods. Mods, die du schon hast, bleiben unangetastet.</p></li>
+    <li><strong>Spiel wie gewohnt über Steam starten.</strong></li>
+  </ol>
+  <div class="panel measure">
+    <p>Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf <em>Weitere Informationen</em> und dann auf <em>Trotzdem ausführen</em>. Der Installer ist ein Textskript, das du vorher lesen kannst.</p>
+    <p style="margin:0"><strong>Updaten:</strong> Spiel beenden und <code>Update.bat</code> doppelklicken. Es lädt die neueste Version und fragt, ob deine geänderten Einstellungen bleiben sollen.</p>
+  </div>
+</section>
+
+<section id="fragen" aria-labelledby="faq-h">
+  <h2 id="faq-h">Fragen</h2>
+  <div class="faq">
+    <details>
+      <summary>Wie halte ich die Leviathane fern?</summary>
+      <p>Installiere die Dauer-Harfe. Die Harfe spielt dauerhaft, also bleibt der Collector Leviathan dort, statt Spieler zu jagen. Sie wirkt nur auf den Collector Leviathan, nicht auf andere Leviathane.</p>
+    </details>
+    <details>
+      <summary>Spoilert der Harfen-Mod die Story?</summary>
+      <p>Nein. In einem neuen Spielstand wartet er, bis du die Harfe selbst gespielt hast. Willst du ihn früher, drück <kbd>F7</kbd>. Mit <code>AUTO_START = false</code> startet er nur noch per <kbd>F7</kbd>.</p>
+    </details>
+    <details>
+      <summary>Brauchen meine Freunde im Multiplayer die Mods?</summary>
+      <p>Nein. Nur der Host installiert sie. Wer beitritt, braucht nichts. Beide Mods sind im Multiplayer getestet.</p>
+    </details>
+    <details>
+      <summary>Warum meldet der Wasserfilter „kein Strom“?</summary>
+      <p>Das Spiel lädt die Welt nur rund um den Host vollständig. Weit weg von der Basis wirkt die Farm dann ohne Strom. Ist niemand in 200 m Nähe, pausiert der Filter still und macht weiter, sobald jemand zurückkommt.</p>
+    </details>
+    <details>
+      <summary>Kann ich meinen Spielstand ohne die Mods weiter laden?</summary>
+      <p>Ja. Die Mods fügen keine neuen Gegenstände oder Gebäude hinzu. Nach der Deinstallation sind Filter wieder normale Metallfarmen, und das Wasser in deinen Schränken bleibt.</p>
+    </details>
+    <details>
+      <summary>Wie ändere ich Einstellungen oder deinstalliere?</summary>
+      <p>Einstellungen wie Intervall, maximale Wassermenge oder die <kbd>F7</kbd>-Taste stehen oben in der <code>main.lua</code> jedes Mods. Zum Entfernen <code>Uninstall.bat</code> doppelklicken. Die <a href="https://github.com/MrPresidentWhite/subnautica2-mods/blob/main/README.de.md#einstellungen">vollständige Anleitung</a> listet alle Einstellungen.</p>
+    </details>
+  </div>
+</section>
+
+<section id="hinweise" aria-labelledby="limits-h">
+  <h2 id="limits-h">Gut zu wissen</h2>
+  <ul class="limits">
+    <li>Subnautica 2 ist im Early Access. Ein Spiel-Update kann die Mods kaputt machen, bis UE4SS nachzieht.</li>
+    <li>Der Installer unterstützt Steam unter Windows. Game Pass und der Experimental-Branch werden nicht unterstützt.</li>
+    <li>Die Mods laufen beim Host. Statusmeldungen kommen in der Spielsprache des Hosts.</li>
+    <li>Der Filter erzeugt Wasser aus dem Nichts. Es gilt nur der Strombedarf der Farm.</li>
+    <li>Die Basis muss in der Nähe des Hosts sein, damit der Filter den Strom erkennt.</li>
+    <li>Im Spiel Deutsch und Englisch, passend zur Spielsprache.</li>
+  </ul>
+  <p class="measure">Alles Weitere, auch Problemlösung und manuelle Installation, steht in der <a href="https://github.com/MrPresidentWhite/subnautica2-mods/blob/main/README.de.md">Anleitung auf GitHub</a>. Fehler gefunden? <a href="https://github.com/MrPresidentWhite/subnautica2-mods/issues/new/choose">Issue öffnen</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Fan-Mod. Nicht verbunden mit Unknown Worlds oder KRAFTON und nicht von ihnen unterstützt. Benutzung auf eigene Gefahr; der Installer sichert deine Spielstände.</p>
+  <p>MIT-Lizenz. Von <a href="https://github.com/MrPresidentWhite">MrPresidentWhite</a>.</p>
+</footer>
+</div>
+</div>
+<script src="../depth.js"></script>
+</body>
+</html>

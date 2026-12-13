@@ -2,7 +2,9 @@
 
 **English** | [Deutsch](README.de.md)
 
-A collection of Lua mods for **Subnautica 2** (Early Access). All mods come in one package with a one-click installer for Windows.
+A collection of Lua mods for **Subnautica 2** (Early Access): a **permanent Leviathan Harp** that keeps the Collector Leviathan away, and a **water filter** that makes fresh water from an empty Metal Farm. All mods come in one package with a one-click installer for Windows (UE4SS).
+
+**Website:** https://mrpresidentwhite.github.io/subnautica2-mods/
 
 ## Mods
 
